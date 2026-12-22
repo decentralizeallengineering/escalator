@@ -1,0 +1,23 @@
+name: folders
+on: [push, pull_request]
+jobs:
+  test:
+    name: ${{ matrix.dir }} (${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dir: qsum, os: ubuntu-latest, python: "3.10", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: qsum, os: ubuntu-latest, python: "3.12", install: "pip install pytest", test: "python -m pytest -q"}
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: ${{ matrix.install }}
+      - run: ${{ matrix.test }}

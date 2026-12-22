@@ -12,6 +12,12 @@ A small pipeline that spends strong-model effort only where a cheap model failed
 
 Task text is passed to every model as quoted data, not as instructions.
 
+## Also here
+
+| folder | what it does |
+|---|---|
+| [`qsum`](qsum) | The local model also reads long logs for you: it copies the important lines, and every quoted line is checked against the input. |
+
 ## Install
 
 Python 3.9+ and git. Put `bin/` on your `PATH` (the scripts find `lib/` next to them).
