@@ -1,12 +1,12 @@
-![escalator](docs/banner.webp)
+![escalator](docs/banner.gif)
 
 # escalator
 
-**Pay for the strong model only when the cheap one failed.** A local model drafts the patch, your tests decide, a stronger model fixes what is still red.
+Runs a coding task on a cheap model first. Your tests decide. If they still fail, a stronger model gets one try.
 
-[![tests](https://img.shields.io/github/actions/workflow/status/decentralizeallengineering/escalator/tests.yml?label=tests&labelColor=000000)](https://github.com/decentralizeallengineering/escalator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/escalator?color=f0dfae&labelColor=000000)](https://github.com/decentralizeallengineering/escalator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-f0dfae?labelColor=000000)](https://github.com/decentralizeallengineering/escalator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-f0dfae?labelColor=000000)](LICENSE)
+The number in the picture: a run with stand-in models: two failed tries, one call to the strong model, tests pass.
 
-![A cheap model fails the tests twice, a strong model is called once and passes](docs/result.png)
+Python 3.9+. Apache-2.0.
 
 ## How it works
 
