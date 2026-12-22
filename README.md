@@ -1,10 +1,12 @@
-![A cheap model fails the tests twice, a strong model is called once and passes](docs/result.png)
+![escalator](docs/banner.webp)
 
 # escalator
 
 **Pay for the strong model only when the cheap one failed.** A local model drafts the patch, your tests decide, a stronger model fixes what is still red.
 
-[![tests](https://github.com/decentralizeallengineering/escalator/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/escalator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/escalator?color=1C2A4C)](https://github.com/decentralizeallengineering/escalator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-1C2A4C)](https://github.com/decentralizeallengineering/escalator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-1C2A4C)](LICENSE)
+[![tests](https://img.shields.io/github/actions/workflow/status/decentralizeallengineering/escalator/tests.yml?label=tests&labelColor=000000)](https://github.com/decentralizeallengineering/escalator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/escalator?color=f0dfae&labelColor=000000)](https://github.com/decentralizeallengineering/escalator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-f0dfae?labelColor=000000)](https://github.com/decentralizeallengineering/escalator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-f0dfae?labelColor=000000)](LICENSE)
+
+![A cheap model fails the tests twice, a strong model is called once and passes](docs/result.png)
 
 ## How it works
 
