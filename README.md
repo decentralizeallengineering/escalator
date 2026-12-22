@@ -1,8 +1,12 @@
+![A cheap model fails the tests twice, a strong model is called once and passes](docs/result.png)
+
 # escalator
 
-[![tests](https://github.com/decentralizeallengineering/escalator/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/escalator/actions/workflows/tests.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+**Pay for the strong model only when the cheap one failed.** A local model drafts the patch, your tests decide, a stronger model fixes what is still red.
 
-A small pipeline that spends strong-model effort only where a cheap model failed.
+[![tests](https://github.com/decentralizeallengineering/escalator/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/escalator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/escalator?color=1C2A4C)](https://github.com/decentralizeallengineering/escalator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-1C2A4C)](https://github.com/decentralizeallengineering/escalator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-1C2A4C)](LICENSE)
+
+## How it works
 
 1. A local model drafts a patch for one task row, as SEARCH/REPLACE edit blocks applied in a throwaway git worktree.
 2. Your gate command (tests) runs, and a diff rule check refuses protected paths and oversized diffs.
@@ -11,12 +15,6 @@ A small pipeline that spends strong-model effort only where a cheap model failed
 5. Only a green, reviewed result is committed, on a branch `esc/<id>`. Nothing is pushed or merged: you land it.
 
 Task text is passed to every model as quoted data, not as instructions.
-
-## Also here
-
-| folder | what it does |
-|---|---|
-| [`qsum`](qsum) | The local model also reads long logs for you: it copies the important lines, and every quoted line is checked against the input. |
 
 ## Install
 
@@ -41,6 +39,12 @@ escalate-batch 3 --limit 10       # run them 3 at a time (draft and review only;
 ```
 
 `escalate-batch` records `results.tsv` in the log directory, skips finished tasks, and supports `--shard k/n` for several lanes.
+
+## Also here
+
+| folder | what it does |
+|---|---|
+| [`qsum`](qsum) | The local model also reads long logs for you: it copies the important lines, and every quoted line is checked against the input. |
 
 ## Tests
 
