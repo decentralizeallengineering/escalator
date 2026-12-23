@@ -18,6 +18,8 @@ Python 3.9+. Apache-2.0.
 
 Task text is passed to every model as quoted data, not as instructions.
 
+It takes one task at a time. For many tasks, or steps that depend on each other, use [swarmboard](https://github.com/decentralizeallengineering/swarmboard).
+
 ## Install
 
 Python 3.9+ and git. Put `bin/` on your `PATH` (the scripts find `lib/` next to them).
