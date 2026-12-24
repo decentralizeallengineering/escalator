@@ -114,6 +114,15 @@ class Setup(unittest.TestCase):
                     self.assertNotIn("Traceback", p.stderr)
                     self.assertIn("main", p.stderr)
 
+    def test_two_projects_never_share_a_worktree_or_results(self):
+        with tempfile.TemporaryDirectory() as t:
+            seen = []
+            for name in ("one/app", "two/app"):
+                put(os.path.join(t, "c.json"), json.dumps({"repo": os.path.join(t, name)}))
+                c = E.load_config(os.path.join(t, "c.json"))
+                seen += [c["worktrees"], c["logs"]]
+            self.assertEqual(len(set(seen)), 4)
+
 
 class Help(unittest.TestCase):
     def test_help(self):

@@ -1,5 +1,5 @@
 """escalator core: task files, edit blocks, model stages, the draft -> gate -> review -> fix pipeline. Stdlib only."""
-import fnmatch, json, os, re, shlex, subprocess, sys, time, urllib.request
+import fnmatch, json, os, re, shlex, subprocess, sys, time, urllib.request, zlib
 
 DEFAULTS = {
     "repo": ".", "base_branch": "main", "tasks": "tasks.md", "branch_prefix": "esc/",
@@ -18,6 +18,9 @@ def load_config(path=None):
         cfg.update(json.loads(slurp_or_exit(path, "configuration file")))
     for k in ("repo", "worktrees", "logs", "tasks"):
         cfg[k] = os.path.abspath(os.path.expanduser(cfg[k]))
+    own = "%s-%08x" % (os.path.basename(cfg["repo"]), zlib.crc32(cfg["repo"].encode()))
+    for k in ("worktrees", "logs"):  # two projects may both have a T1
+        cfg[k] = os.path.join(cfg[k], own)
     return cfg
 
 
