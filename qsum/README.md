@@ -1,8 +1,8 @@
 # qsum
 
 An extractive digest of long text (logs, command output) through a local OpenAI-compatible chat endpoint such as
-llama.cpp or vLLM. The model is instructed to copy the important lines verbatim and never interpret; qsum then checks
-that every quoted line really occurs in the input and warns about any that do not. It exists to keep large outputs out
+llama.cpp or vLLM. The model is instructed to copy the important lines verbatim and never interpret; with `--verify`
+qsum checks that every quoted line really occurs in the input and warns about any that do not. It exists to keep large outputs out
 of an expensive context window. qsum is only a client: it contains no model and trains nothing. Standard library only.
 
 ## Install
