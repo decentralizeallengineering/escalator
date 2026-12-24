@@ -6,7 +6,7 @@ Runs a coding task on a cheap model first. Your tests decide. If they still fail
 
 The number in the picture is the run with stand-in models in `test_escalates_on_red` (`tests/test_escalator.py`): two failed tries, one call to the strong model, tests pass.
 
-Python 3.10+ and git. Apache-2.0.
+Linux, Python 3.10+ and git. Apache-2.0.
 
 ## Try it
 
