@@ -3,7 +3,7 @@
 Tasks that are closed, already green, red twice or errored three times (see results.tsv in the log directory) are skipped.
 --shard k/n takes tasks whose crc32(id) % n == k so several lanes never pick the same one. Per-task claim files stop two lanes
 running the same task. Unknown flags exit with an error and start nothing. The fix stage is disabled (--no-fix) unless --fix is given."""
-import fcntl, json, os, subprocess, sys, time, zlib
+import fcntl, glob, json, os, subprocess, sys, time, zlib
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,8 +36,14 @@ tsv = os.path.join(cfg["logs"], "results.tsv")
 claims = os.path.join(cfg["logs"], "claims")
 os.makedirs(claims, exist_ok=True)
 done = E.tsv_state(E.slurp(tsv) if os.path.exists(tsv) else "")
-ps = subprocess.run(["pgrep", "-af", "escalate "], capture_output=True, text=True).stdout
-busy = {ln.split()[-1].lower() for ln in ps.splitlines() if ln.split() and "escalate-batch" not in ln}
+busy = set()
+for f in glob.glob("/proc/[0-9]*/cmdline"):
+    try:
+        words = E.slurp(f, errors="replace").split("\0")[:-1]
+    except OSError:
+        continue  # the process ended meanwhile
+    if any(os.path.basename(w) == "escalate" for w in words[:2]):
+        busy.add(words[-1].lower())
 rows = E.pick_rows(E.read_tasks(cfg["tasks"]), done, busy)
 mine = [r for r in rows if zlib.crc32(r.encode()) % shard[1] == shard[0]]
 rows = mine or rows
