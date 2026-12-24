@@ -82,6 +82,16 @@ class Pipeline(unittest.TestCase):
         self.assertEqual((r["final"], r["committed"]), ("red", False))
         self.assertIn("tests red", r["reason"])
 
+    def test_commits_the_patch_and_not_what_the_gate_or_an_earlier_try_left(self):
+        self.cfg["gate_cmd"] = "echo x > left.pyc; mkdir -p d; echo x > d/left.pyc; " + self.cfg["gate_cmd"]
+        for reply in ("new", "wrong"):
+            with self.subTest(reply):
+                self.write_reply(BLOCK % reply)
+                self.cfg["fix"] = {"cmd": "cat >/dev/null; printf 'new\\n' > a.txt; echo n > added.txt"}
+                self.assertEqual(E.run_task(self.cfg, "T1", say=lambda *a: None)["final"], "green")
+                names = subprocess.run(["git", "-C", self.repo, "show", "--name-only", "--format=", "esc/t1"], capture_output=True, text=True).stdout.split()
+                self.assertEqual(names, ["a.txt"] if reply == "new" else ["a.txt", "added.txt"])
+
 
 class Setup(unittest.TestCase):
     def test_a_missing_file_or_branch_is_one_clear_line(self):

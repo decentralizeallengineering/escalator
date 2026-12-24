@@ -220,8 +220,14 @@ def reset_worktree(cfg, wt):
 
 
 def diff_of(wt):
-    sh(["git", "add", "-N", "."], cwd=wt)
-    return sh(["git", "diff", "HEAD"], cwd=wt)[1]
+    sh(["git", "add", "-A"], cwd=wt)
+    return sh(["git", "diff", "--cached", "HEAD"], cwd=wt)[1]
+
+
+def drop_unstaged(wt):
+    """Remove what the gate wrote, so that only the patch that was checked can be committed."""
+    sh(["git", "checkout", "-q", "--", "."], cwd=wt)
+    sh(["git", "clean", "-fdq"], cwd=wt)
 
 
 def run_gate(cfg, wt):
@@ -302,7 +308,6 @@ def review(cfg, task, diff):
 
 
 def commit(wt, tid, text):
-    sh(["git", "add", "-A"], cwd=wt)
     return sh(["git", "-c", "user.name=escalator", "-c", "user.email=escalator@example.invalid", "commit", "-q", "-m",
                "%s: %s (escalator)" % (tid, text[:60])], cwd=wt)
 
@@ -320,6 +325,7 @@ def check(cfg, task, wt, files):
     if not ok:
         return False, why, why
     rc, glog = run_gate(cfg, wt)
+    drop_unstaged(wt)
     if rc:
         return False, "tests red: " + " ".join(glog.strip().splitlines()[-3:])[:300], glog
     v, rwhy = review(cfg, task, d)
