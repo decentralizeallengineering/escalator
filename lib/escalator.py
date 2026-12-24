@@ -15,11 +15,17 @@ def load_config(path=None):
         (p for p in ("escalator.json", os.path.expanduser("~/.config/escalator/config.json")) if os.path.exists(p)), None)
     cfg = json.loads(json.dumps(DEFAULTS))
     if path:
-        with open(path) as f:
-            cfg.update(json.load(f))
+        cfg.update(json.loads(slurp_or_exit(path, "configuration file")))
     for k in ("repo", "worktrees", "logs", "tasks"):
         cfg[k] = os.path.abspath(os.path.expanduser(cfg[k]))
     return cfg
+
+
+def slurp_or_exit(path, what):
+    try:
+        return slurp(path)
+    except OSError as e:
+        raise SystemExit("escalator: cannot read the %s %s: %s" % (what, path, e.strerror))
 
 
 # ---------------------------------------------------------------- task files
@@ -65,8 +71,7 @@ def parse_tasks(text, kind=None):
 
 
 def read_tasks(path):
-    with open(path) as f:
-        return parse_tasks(f.read(), "json" if path.endswith(".json") else None)
+    return parse_tasks(slurp_or_exit(path, "task file"), "json" if path.endswith(".json") else None)
 
 
 def find_task(tasks, tid):
@@ -205,7 +210,7 @@ def prepare_worktree(cfg, tid):
         sh(["git", "-C", repo, "branch", "-D", br])
         rc, o = sh(["git", "-C", repo, "worktree", "add", wt, "-b", br, base])
         if rc:
-            raise RuntimeError(o)
+            raise SystemExit("escalator: cannot start from branch %s in %s: %s" % (base, repo, o.strip().splitlines()[-1]))
     return wt, br
 
 

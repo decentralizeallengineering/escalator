@@ -83,6 +83,28 @@ class Pipeline(unittest.TestCase):
         self.assertIn("tests red", r["reason"])
 
 
+class Setup(unittest.TestCase):
+    def test_a_missing_file_or_branch_is_one_clear_line(self):
+        for s, more in (("escalate", ["T1"]), ("escalate-batch", ["--dry-run"])):
+            with tempfile.TemporaryDirectory() as t:
+                env = dict(os.environ, HOME=t)
+                env.pop("ESCALATOR_CONFIG", None)
+                run = lambda *a: subprocess.run([sys.executable, os.path.join(ROOT, "bin", s), *more, *a], cwd=t, env=env, capture_output=True, text=True, timeout=30)
+                p = run()
+                self.assertEqual((p.returncode, p.stderr.count("\n")), (1, 1), p.stderr)
+                self.assertIn("tasks.md", p.stderr)
+                p = run("--config", "none.json")
+                self.assertEqual((p.returncode, p.stderr.count("\n")), (1, 1), p.stderr)
+                self.assertIn("none.json", p.stderr)
+                if s == "escalate":
+                    put(os.path.join(t, "tasks.md"), "- [ ] T1: Do it\n")
+                    subprocess.run(["git", "init", "-q", "-b", "other", t], check=True)
+                    p = run()
+                    self.assertEqual(p.returncode, 1)
+                    self.assertNotIn("Traceback", p.stderr)
+                    self.assertIn("main", p.stderr)
+
+
 class Help(unittest.TestCase):
     def test_help(self):
         for s in ("escalate", "escalate-batch"):
